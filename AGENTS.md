@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Standalone HTML
+- Regenerate the compressed `__phone_src` payload in `public/app.html` after changing its interface, using the current HTML without the payload block; desktop file previews render this embedded copy rather than the outer document.
