@@ -30,4 +30,7 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Standalone HTML
-- Regenerate the compressed `__phone_src` payload in `public/app.html` after changing its interface, using the current HTML without the payload block; desktop file previews render this embedded copy rather than the outer document.
+- Keep the imported application in `public/app.html`, `public/style.css`, and `public/app.js`; the root route embeds it so the original behavior and browser data remain compatible.
+- Keep desktop phone previews URL-based with `?phonePreview=1` and no `__phone_src` payload, so desktop and mobile always load the same HTML, CSS, and JavaScript.
+
+- Use `public/app-loader.js` to initialize either the desktop preview frame or the finance application, never both; duplicate initialization leaves timers targeting removed markup.
