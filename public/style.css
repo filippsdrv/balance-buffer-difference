@@ -3155,3 +3155,31 @@ html[data-theme="light"] #coachSurvey .ch2 button{color:#09318D;border-color:rgb
   0%, 100% { transform: scale(1); }
   50% { transform: scale(0.92); }
 }
+
+/* ========================================================
+   КНОПКИ «СОХРАНИТЬ» И «НАСТАВНИК» — В ШАПКЕ, ПО БОКАМ ОТ ЛОГОТИПА
+   Вынесены из наклоняющейся карточки, чтобы не двигаться вместе с ней
+   ======================================================== */
+.home-head-actions {
+  position: absolute;
+  z-index: 6;
+  left: 14px;
+  right: 14px;
+  top: calc(12% + 54px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+}
+.home-head-actions > * {
+  pointer-events: auto;
+  flex: 0 0 auto;
+}
+.home-head-actions .coach-orb,
+.home-head-actions .hm-save-btn {
+  position: relative;
+  top: auto;
+  right: auto;
+  left: auto;
+  bottom: auto;
+}

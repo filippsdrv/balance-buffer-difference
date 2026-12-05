@@ -6,14 +6,18 @@
 
 
 
-<link rel="stylesheet" href="style.css?v=4">
-<script src="app.js?v=4" defer></script>
+<link rel="stylesheet" href="style.css?v=5">
+<script src="app.js?v=5" defer></script>
 </head><body>
 <span id="headerSubtitle" class="sr-only">Счета и финансовые цели в одном месте.</span>
 
 <main><div id="artBg" aria-hidden="true"></div><nav class="tabs" aria-label="Основная навигация"><button class="tab active" data-page="home"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3.5 10 8.5-6.7 8.5 6.7v9.2a1.3 1.3 0 0 1-1.3 1.3h-4.2v-6h-6v6H4.8a1.3 1.3 0 0 1-1.3-1.3z"/></svg></span><span>Главная</span></button><button class="tab" data-page="history"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14M5 12h14M5 18h9"/></svg></span><span>История</span></button><button class="tab" data-page="debts"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h11l-3-3"/><path d="M17 17H6l3 3"/></svg></span><span>Долги</span></button><button type="button" class="tab-add" id="navAdd" aria-label="Добавить операцию" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button class="tab" data-page="analytics" aria-label="Аналитика" title="Аналитика"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v8.5h8.5A8.5 8.5 0 1 1 12 3.5z"/><path d="M15.5 3.8a8.5 8.5 0 0 1 4.7 4.7h-4.7z"/></svg></span><span>Аналитика</span></button><button class="tab" data-page="parameters" aria-label="Настройки" title="Настройки"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M18.4 5.6l-1.8 1.8M7.4 16.6l-1.8 1.8"/></svg></span><span class="nav-label-settings">Настройки</span></button></nav>
 <section id="home" class="page active">
 <section class="dashboard-intro" aria-label="Обзор личных финансов">
+  <div class="home-head-actions">
+  <button type="button" class="hm-save-btn" id="homeQuickBackup" aria-label="Сохранить в Google Drive" title="Сохранить в Google Drive"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11l3 3v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4z"/><path d="M8 4v5h7V4"/><path d="M8 21v-7h8v7"/></svg></button>
+  <button type="button" class="coach-orb new" id="coachOrb" aria-label="Наставник: что сделать сейчас"><i></i><i class="r2"></i><span>✦</span><em id="coachBadge" hidden></em></button>
+  </div>
   <div class="intro-copy"><span class="intro-kicker">Персональная финансовая система</span><h1>Мои <span>финансы</span></h1><p>Полный контроль сегодня<br>для больших целей завтра</p></div>
 
   <svg class="intro-chart" viewBox="0 0 720 170" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="introLine" x1="0" x2="1"><stop offset="0" stop-color="#ff7d55"/><stop offset=".44" stop-color="#ff7d55"/><stop offset=".53" stop-color="#189de5"/><stop offset="1" stop-color="#189de5"/></linearGradient><linearGradient id="introTrail" x1="0" x2="1"><stop offset="0" stop-color="#ff6e42" stop-opacity="0"/><stop offset="1" stop-color="#ff6e42" stop-opacity=".22"/></linearGradient></defs><path class="intro-trail" d="M0 100 C90 90 145 124 220 112 S280 118 324 139" fill="none" stroke="url(#introTrail)" stroke-width="2"/><path class="intro-main-line" d="M0 101 C90 100 145 122 220 111 C270 104 302 145 355 135 C420 124 455 91 515 87 C590 80 625 26 720 14" fill="none" stroke="url(#introLine)" stroke-width="3.5" vector-effect="non-scaling-stroke"/><g class="intro-drops"><path d="M220 111V170M355 135V170M515 87V170M650 39V170M695 18V170"/><circle cx="220" cy="111" r="4"/><circle cx="355" cy="135" r="6"/><circle cx="515" cy="87" r="5"/><circle cx="650" cy="39" r="5"/><circle cx="695" cy="18" r="7"/></g></svg>
@@ -21,8 +25,6 @@
 </section>
 <section class="hm-top" aria-label="Главные счета">
  <div class="hm-card"><div class="hm-wm" id="hmWm" aria-hidden="true">МЕСЯЦ</div>
-  <button type="button" class="coach-orb new" id="coachOrb" aria-label="Наставник: что сделать сейчас"><i></i><i class="r2"></i><span>✦</span><em id="coachBadge" hidden></em></button>
-  <button type="button" class="hm-save-btn" id="homeQuickBackup" aria-label="Сохранить в Google Drive" title="Сохранить в Google Drive"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11l3 3v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4z"/><path d="M8 4v5h7V4"/><path d="M8 21v-7h8v7"/></svg></button>
 
   <div class="hm-kick"><span>ТЕКУЩИЙ МЕСЯЦ<em id="hmMonth"></em></span></div>
   <div class="hm-bufrow"><div class="hm-bufwrap"><small>БУФЕР</small><b id="dashBuffer">0 ₽</b></div><div class="hm-bufwrap hm-separate"><small>ОТЛОЖЕНО</small><b id="dashSeparate">0 ₽</b></div></div>
