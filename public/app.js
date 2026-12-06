@@ -1273,7 +1273,7 @@ const SETTINGS_PAGES=[
  {match:'Источники доходов',key:'sources',title:'Источники доходов',icon:'↗',desc:'Варианты источников в форме дохода'},
  {match:'Повторяющиеся платежи',key:'recurring',title:'Повторяющиеся платежи',icon:'↻',desc:'Аренда, связь, подписки: напомню внести'},
  {match:'Безопасность',key:'security',title:'Безопасность',icon:'◈',desc:'Вход по Face ID и коду'},
- {match:'Автокопия в Google Drive',key:'backup',title:'Резервные копии',icon:'☁',desc:'Google Drive, JSON, CSV, восстановление'},
+ {match:'Резервные копии',key:'backup',title:'Резервные копии',icon:'☁',desc:'Google Drive, JSON, CSV, восстановление'},
  {match:'Резервная копия',key:'backup',sub:true},
  {match:'Восстановление из копии',key:'backup',sub:true},
  {match:'Справка по аналитике',key:'help',title:'Справка по аналитике',icon:'?',desc:'Как пользоваться аналитикой и как считаются показатели'}
