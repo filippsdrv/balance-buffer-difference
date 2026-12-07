@@ -3732,6 +3732,8 @@ window.__coachForecast=function(){try{ALL=ops();const n=new Date(),D=distCalc(ym
   const m=sheet('driveSheet','<h3>Копии на Google Drive</h3>'+(files.length?files.map(f=>'<div class="due" data-id="'+f.id+'"><b>'+esc(f.name)+'<span>'+new Date(f.modifiedTime).toLocaleString('ru-RU')+'</span></b><button type="button" class="ok">Вернуть</button></div>').join(''):'<p style="color:#9fb4d1;font-size:13px">Копий, созданных приложением, не найдено. Если ваш JSON лежит на Диске сам по себе, выберите «Из файла» и найдите его в Google Drive.</p>'));
   m.hidden=false;m.querySelector('.sh').addEventListener('click',async e=>{const row=e.target.closest('.due');if(!row||!e.target.classList.contains('ok'))return;
    try{const resp=await fetch('https://www.googleapis.com/drive/v3/files/'+encodeURIComponent(row.dataset.id)+'?alt=media',{headers:{Authorization:'Bearer '+driveAccessToken}});if(!resp.ok)throw new Error('код '+resp.status);const txt=await resp.text();m.hidden=true;importJSONFile(new File([txt],'backup.json',{type:'application/json'}))}catch(x){alert('Не удалось скачать копию: '+x.message)}})}
+ window.restoreDrive=restoreDrive;
+ document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('#restDrive');if(!t)return;restoreDrive();});
  document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('#restFile,#jsonImportTrigger');if(!t)return;const inp=$('jsonImportFile')||$('restInput'); if(inp) inp.click();});
  const ri=$('restInput');if(ri)ri.addEventListener('change',()=>{const f=ri.files&&ri.files[0];ri.value='';if(f)importJSONFile(f)});
  const ji=$('jsonImportFile');if(ji)ji.addEventListener('change',()=>{const f=ji.files&&ji.files[0];ji.value='';if(f)importJSONFile(f)});
@@ -4831,17 +4833,9 @@ function goalSignals(){const c=C(),out=[],t=today();
     // Инициализация
     function initRestoreModule() {
         if (window.__restoreModuleInit) return; window.__restoreModuleInit = true;
-        const btnRestDrive = document.getElementById('restDrive');
         const btnClose = document.getElementById('driveRestoreClose');
         const btnCancel = document.getElementById('driveRestoreCancel');
 
-        if (btnRestDrive) {
-            btnRestDrive.addEventListener('click', () => {
-                // use the simple sheet-based restore (works without extra modal markup)
-                if (typeof restoreDrive === 'function') return restoreDrive();
-                return openRestoreModal();
-            });
-        }
         if (btnClose) {
             btnClose.addEventListener('click', closeModal);
         }

@@ -2,7 +2,7 @@
   const reveal=()=>{document.documentElement.style.visibility=''};
   try{
   const params=new URLSearchParams(window.location.search);
-  if(window.__PHONE||params.has('phonePreview')||window.innerWidth<=430){const script=document.createElement('script');script.src='app.js?v=8';document.head.appendChild(script);reveal();return}
+  if(window.__PHONE||params.has('phonePreview')||window.innerWidth<=430){const script=document.createElement('script');script.src='app.js?v=9';document.head.appendChild(script);reveal();return}
   const W=390,H=844,PAD=7;
   const mount=(attr,val)=>{
     document.body.innerHTML=`<div id="pp-stage" style="position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 0%,#202d45 0,transparent 48%),#0e1014;color:#929baa;font:500 11px Montserrat,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;overflow:hidden">
